@@ -20,9 +20,7 @@ The plant is a linear model of the ANT-X quadrotor with three states per axis: v
 1. **Control law.** On each axis a P controller on the angle commands a PID controller on the angular rate. The derivative acts on the measured rate only.
 2. **Synthesis.** `hinfstruct` tunes the gains to minimise
 
-   ```math
-   \gamma = \left\Vert \begin{matrix} W_p S \\ W_q Q \end{matrix} \right\Vert_\infty
-   ```
+   $`\gamma = \Vert [ W_p S ; \ W_q Q ] \Vert_\infty`$
 
    where $S$ and $Q$ are the transfer functions from the commanded angle to the angle error and to $\delta$, and $W_p$, $W_q$ are the weights that set the limits on them.
 3. **Weights.** They were selected by hand, then passed to `fmincon` with the requirements as constraints. On the longitudinal axis the solver took no step. On the lateral axis it raised the steady-state error term of $W_p$ from 1e-4 to 2.8e-4 and changed the other parameters by less than 1 %. Both runs stopped with the damping constraint violated. The final γ is 0.990 (lateral) and 1.000 (longitudinal, 0.9999 before rounding), so the longitudinal axis also misses the internal limit γ ≤ 0.99.
@@ -66,7 +64,7 @@ The synthesis does not constrain the sign of the gains and gives a negative deri
 
 ![Closed-loop step responses compared with the target model](docs/closed_loop_step_response.png)
 
-*Nominal step responses of roll and pitch against the target second-order model ($\omega_n$ = 10 rad/s, $\xi$ = 0.9). Both axes settle slightly sooner than the target, without overshoot.*
+*Nominal step responses of roll and pitch against the target second-order model ($`\omega_n`$ = 10 rad/s, $`\xi`$ = 0.9). Both axes settle slightly sooner than the target, without overshoot.*
 
 ![Cross-axis response in the Monte Carlo simulation](docs/cross_coupling.png)
 
